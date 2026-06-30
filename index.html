@@ -1,0 +1,735 @@
+<!DOCTYPE html><html class="scroll-smooth" lang="eu" style=""><head><style>
+        .organic-mask-1 { clip-path: polygon(0 10%, 100% 0, 95% 95%, 5% 100%); }
+        .organic-mask-2 { clip-path: polygon(5% 5%, 95% 10%, 100% 90%, 0 100%); }
+        .soft-shadow { box-shadow: 0 16px 32px rgba(1, 45, 29, 0.04); }
+        
+        /* Section separator — subtle shadow feather between sections */
+        .section-separator {
+            position: relative;
+        }
+        .section-separator::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 48px;
+            background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.08));
+            pointer-events: none;
+        }
+        
+        /* Updated Dynamic Island Styles */
+        .dynamic-island-container {
+            position: fixed;
+            top: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+        }
+        .dynamic-island {
+            background: #f5f3f0;
+            border-radius: 9999px;
+            padding: 0.375rem;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(113, 121, 115, 0.2);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-origin: top center;
+        }
+        .dynamic-island-container:hover .dynamic-island {
+            padding: 0.5rem 2.25rem;
+        }
+        .island-content-wrapper {
+            max-width: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-width 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, padding 0.4s ease;
+            white-space: nowrap;
+        }
+        .dynamic-island-container:hover .island-content-wrapper {
+            max-width: 800px;
+            opacity: 1;
+            padding-left: 1rem;
+            transition: max-width 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease 0.1s, padding 0.4s ease;
+        }
+        .island-content {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding-right: 0.5rem;
+        }
+        .logo-container {
+            flex-shrink: 0;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        @media (max-width: 768px) {
+            .island-content {
+                gap: 1rem;
+            }
+        }
+
+        /* Magical Footer Styles */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float { 
+            animation: float 3s ease-in-out infinite; 
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in-up { 
+            animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards; 
+            opacity: 0; 
+        }
+        /* Premium CTA button */
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+        .btn-primary {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.875rem 2rem;
+            border-radius: 0.875rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            color: #fff;
+            background: linear-gradient(135deg, #012d1d 0%, #1b4332 50%, #012d1d 100%);
+            background-size: 200% auto;
+            box-shadow: 0 1px 0 0 rgba(255,255,255,0.12) inset,
+                        0 4px 16px rgba(1, 45, 29, 0.35),
+                        0 1px 3px rgba(1, 45, 29, 0.2);
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: background-position 0.6s ease, transform 0.2s ease, box-shadow 0.2s ease;
+            overflow: hidden;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.12) 50%, transparent 60%);
+            background-size: 200% auto;
+            background-position: -200% center;
+            transition: background-position 0.5s ease;
+            pointer-events: none;
+        }
+        .btn-primary:hover::after {
+            background-position: 200% center;
+        }
+        .btn-primary:hover {
+            background-position: right center;
+            transform: translateY(-2px);
+            box-shadow: 0 1px 0 0 rgba(255,255,255,0.12) inset,
+                        0 8px 28px rgba(1, 45, 29, 0.4),
+                        0 2px 6px rgba(1, 45, 29, 0.25);
+        }
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+        .btn-primary .btn-icon {
+            display: inline-flex;
+            transition: transform 0.2s ease;
+        }
+        .btn-primary:hover .btn-icon {
+            transform: translateX(3px);
+        }
+        /* Island pill button */
+        .btn-island {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            padding: 0.375rem 1rem;
+            border-radius: 9999px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            color: #fff;
+            background: #012d1d;
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: 0 2px 8px rgba(1, 45, 29, 0.3);
+            transition: all 0.2s ease;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .btn-island:hover {
+            background: #1b4332;
+            box-shadow: 0 4px 14px rgba(1, 45, 29, 0.4);
+            transform: translateY(-1px);
+        }
+
+        /* Liquid Glass Button */
+        .btn-glass {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.9rem 2.75rem;
+            border-radius: 9999px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            color: #012d1d;
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(24px) saturate(200%);
+            -webkit-backdrop-filter: blur(24px) saturate(200%);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 32px rgba(1, 45, 29, 0.08),
+                        inset 0 1px 0 0 rgba(255, 255, 255, 0.6);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .btn-glass:hover {
+            background: rgba(255, 255, 255, 0.65);
+            box-shadow: 0 12px 40px rgba(1, 45, 29, 0.15),
+                        inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
+            transform: translateY(-2px);
+            color: #002d1b;
+        }
+        .btn-glass:active {
+            transform: translateY(0);
+        }
+        .btn-glass .btn-icon {
+            display: inline-flex;
+            transition: transform 0.2s ease;
+        }
+        .btn-glass:hover .btn-icon {
+            transform: translateX(3px);
+        }
+
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+        .delay-400 { animation-delay: 400ms; }
+
+        .footer-bg {
+            background: #0a1f15;
+        }
+        
+        /* Footer — clean editorial dark */
+        .footer-bg {
+            background: #0a1f15;
+        }
+        .footer-col-title {
+            font-size: 10px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.35);
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+        }
+        .footer-link {
+            color: rgba(255,255,255,0.55);
+            transition: color 0.2s ease;
+            display: block;
+            font-size: 14px;
+            line-height: 2;
+        }
+        .footer-link:hover {
+            color: rgba(255,255,255,0.9);
+        }
+        .footer-divider {
+            border-top: 1px solid rgba(255,255,255,0.07);
+        }
+
+        /* Liquid glass hero card */
+        .liquid-glass {
+            background: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(28px) saturate(200%);
+            -webkit-backdrop-filter: blur(28px) saturate(200%);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 20px 60px rgba(1, 45, 29, 0.12),
+                        inset 0 1px 0 0 rgba(255, 255, 255, 0.7);
+            border-radius: 2rem;
+        }
+
+        /* Service cards — refined */
+        .service-card {
+            background: #fff;
+            border-radius: 1.25rem;
+            padding: 2rem;
+            border: 1px solid rgba(0,0,0,0.06);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 8px 24px rgba(1,45,29,0.04);
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+        }
+        .service-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06), 0 20px 48px rgba(1,45,29,0.08);
+            transform: translateY(-3px);
+        }
+
+        /* Review cards */
+        .review-card {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 1.25rem;
+            padding: 2rem;
+            transition: background 0.3s ease;
+        }
+        .review-card:hover {
+            background: rgba(255,255,255,0.1);
+        }
+    </style></head><body class="bg-surface text-on-surface font-body-md antialiased selection:bg-tertiary-fixed selection:text-on-tertiary-fixed">
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Lanbroa Belardenda</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed": "#002113",
+                        "inverse-primary": "#a5d0b9",
+                        "on-primary-fixed-variant": "#274e3d",
+                        "primary-container": "#1b4332",
+                        "on-secondary-fixed": "#2d1601",
+                        "surface-bright": "#f5f2eb",
+                        "outline": "#717973",
+                        "primary": "#012d1d",
+                        "surface-dim": "#dbdad7",
+                        "primary-fixed-dim": "#a5d0b9",
+                        "tertiary": "#002d1b",
+                        "primary-fixed": "#c1ecd4",
+                        "on-background": "#1b1c1a",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#414844",
+                        "surface-tint": "#3f6653",
+                        "on-tertiary": "#ffffff",
+                        "secondary": "#79573a",
+                        "tertiary-fixed": "#b0f1cc",
+                        "tertiary-fixed-dim": "#94d4b1",
+                        "surface-variant": "#e4e2df",
+                        "tertiary-container": "#00452d",
+                        "outline-variant": "#c1c8c2",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#ffd1ac",
+                        "secondary-fixed-dim": "#eabe9a",
+                        "inverse-surface": "#30312f",
+                        "background": "#f5f2eb",
+                        "surface-container": "#e6e3dc",
+                        "on-primary-container": "#86af99",
+                        "on-secondary-fixed-variant": "#5f4025",
+                        "on-primary-fixed": "#002114",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-container": "#74b392",
+                        "on-secondary": "#ffffff",
+                        "surface-container-highest": "#e4e2df",
+                        "error": "#ba1a1a",
+                        "inverse-on-surface": "#f2f0ed",
+                        "on-error-container": "#93000a",
+                        "surface-container-high": "#eae8e5",
+                        "surface-container-low": "#edeae3",
+                        "on-surface": "#1b1c1a",
+                        "secondary-fixed": "#ffdcc1",
+                        "surface-container-lowest": "#faf9f6",
+                        "on-secondary-container": "#7a583b",
+                        "surface": "#f5f2eb",
+                        "on-tertiary-fixed-variant": "#0c5136"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "48px",
+                        "margin-desktop": "64px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "sm": "12px",
+                        "base": "8px",
+                        "xl": "80px",
+                        "xs": "4px",
+                        "md": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Playfair Display"],
+                        "caption": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-sm": ["Playfair Display"],
+                        "body-lg": ["Inter"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "label-md": ["Inter"],
+                        "display-lg": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "caption": ["12px", {"lineHeight": "1.4", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-sm": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "display-lg-mobile": ["36px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<!-- Dynamic Island Navigation -->
+<div class="dynamic-island-container">
+<nav class="dynamic-island cursor-pointer">
+<div class="logo-container">
+<a href="#" class="flex items-center justify-center">
+<img alt="Lanbroa Logo" class="h-9 w-auto object-contain" src="LogoPNG.png">
+</a>
+</div>
+<div class="island-content-wrapper">
+<div class="island-content">
+<div class="h-4 w-px bg-primary/20"></div>
+<div class="flex items-center gap-6">
+<a class="font-label-md text-sm hover:text-primary-fixed-dim transition-colors whitespace-nowrap text-primary" href="#essence">Gure Esentzia</a>
+<a class="font-label-md text-sm hover:text-primary-fixed-dim transition-colors whitespace-nowrap text-primary" href="#services">Zerbitzuak</a>
+<a class="font-label-md text-sm hover:text-primary-fixed-dim transition-colors whitespace-nowrap text-primary" href="#location">Kokapena</a>
+</div>
+<div class="h-4 w-px bg-primary/20 hidden md:block"></div>
+<a class="hidden md:block btn-island" href="#contact">
+    <span class="material-symbols-outlined" style="font-size:13px">spa</span>
+    Eskatu kontsulta
+</a>
+</div>
+</div>
+</nav>
+</div>
+<main>
+<!-- Hero Section -->
+<section class="relative min-h-screen w-full flex items-center justify-center overflow-hidden">
+    <!-- Background Image occupying the entire screen -->
+    <div class="absolute inset-0 w-full h-full z-0">
+        <img alt="Lanbroa Belardenda" class="w-full h-full object-cover" src="Landig.jpeg">
+        <!-- Overlay to ensure readability of the centered text -->
+        <div class="absolute inset-0 bg-gradient-to-b from-black/40 via-black/15 to-primary-container/85"></div>
+        <!-- Bottom gradient to fade into the next section -->
+        <div class="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-primary-container to-transparent"></div>
+    </div>
+
+    <div class="relative z-10 max-w-4xl mx-auto w-full px-margin-mobile md:px-margin-desktop py-32 flex flex-col items-center justify-center text-center">
+        <div class="space-y-6 flex flex-col items-center">
+            <!-- Premium welcome badge -->
+            <div class="animate-fade-in-up">
+                <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/10 text-white text-xs font-label-md uppercase tracking-widest shadow-sm backdrop-blur-md border border-white/20">
+                    <span class="material-symbols-outlined text-sm">spa</span>
+                    Ongi etorri Lanbroara
+                </span>
+            </div>
+            
+            <h1 class="animate-fade-in-up delay-100 pt-2 flex justify-center w-full">
+                <img alt="Lanbroa - Naturaren Jakindurian Sustraituta" class="h-36 md:h-48 w-auto object-contain mx-auto" src="LogoPNG.png" style="filter: brightness(0) invert(1);">
+            </h1>
+            
+            <p class="font-label-lg text-base md:text-lg text-white/95 font-medium tracking-[0.25em] uppercase text-center w-full animate-fade-in-up delay-200">
+                Osasuna &nbsp;|&nbsp; Oreka &nbsp;|&nbsp; Natura
+            </p>
+            
+            <div class="pt-6 animate-fade-in-up delay-300">
+                <a href="#contact" class="btn-glass">
+                    Eskatu kontsulta
+                    <span class="material-symbols-outlined btn-icon" style="font-size:18px">arrow_forward</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Elegant scroll indicator -->
+    <div class="absolute bottom-8 left-8 lg:left-24 flex items-center gap-3 text-xs uppercase tracking-widest text-white/60 z-10 animate-fade-in-up delay-400">
+        <span class="w-8 h-px bg-white/40"></span>
+        Murgildu gure munduan
+    </div>
+</section>
+<!-- Our Essence -->
+<section class="py-xl bg-primary-container text-white px-margin-mobile md:px-margin-desktop section-separator" id="essence">
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-lg items-center">
+<div class="relative w-full rounded-2xl overflow-hidden shadow-2xl">
+<img alt="Lanbroa Belardenda" class="w-full h-auto" src="img.png">
+</div>
+<div class="space-y-6 md:pl-12">
+    <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white/10 text-primary-fixed-dim backdrop-blur-md border border-white/20 mb-2 hover:scale-110 transition-transform duration-300">
+        <span class="material-symbols-outlined text-3xl">nature</span>
+    </div>
+    <h2 class="font-headline-md text-4xl md:text-5xl text-white tracking-tight leading-tight">
+        Gure Esentzia
+    </h2>
+    <p class="font-body-lg text-lg text-white/90 leading-relaxed font-light">
+        Lanbroa Belardenda gure inguruko naturarekiko eta herri-jakintza sakonarekiko lotura sakonetik jaio da. Kalitate goreneko botaniko organikoak eta aholkularitza pertsonalizatua uztartuz, zure osasuna eta bizi-indarra modu jasangarrian babesten ditugu, beti ere gidaritza aditu, errukitsu eta hurbilarekin.
+    </p>
+</div>
+</div>
+</section>
+<!-- Services -->
+<section class="py-xl bg-surface px-margin-mobile md:px-margin-desktop section-separator" id="services">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-16 space-y-4">
+<h2 class="font-headline-md text-headline-md text-primary">Konponbide Naturalak</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mx-auto">Zure bizitasun-bide bereziari egokitutako arreta botaniko integrala.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Service 1 -->
+<div class="service-card group">
+<div class="w-10 h-10 rounded-xl bg-primary/8 flex items-center justify-center mb-5 text-primary">
+<span class="material-symbols-outlined text-xl">spa</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Belar-denda aholkularitza</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-5 text-sm leading-relaxed">Zure beharretarako erremedio botaniko zehatzak identifikatzeko kontsulta pertsonalizatuak.</p>
+<a class="inline-flex items-center text-secondary text-sm font-semibold group-hover:text-primary transition-colors" href="#">
+    Gehiago jakin <span class="material-symbols-outlined text-sm ml-1 transition-transform group-hover:translate-x-1">arrow_forward</span>
+</a>
+</div>
+<!-- Service 2 -->
+<div class="service-card group">
+<div class="w-10 h-10 rounded-xl bg-primary/8 flex items-center justify-center mb-5 text-primary">
+<span class="material-symbols-outlined text-xl">nutrition</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Osagarri Naturalak</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-5 text-sm leading-relaxed">Eraginkortasun handiko eta modu etikoan lortutako bitamina eta mineralen aukeraketa zaindua.</p>
+<a class="inline-flex items-center text-secondary text-sm font-semibold group-hover:text-primary transition-colors" href="#">
+    Gehiago jakin <span class="material-symbols-outlined text-sm ml-1 transition-transform group-hover:translate-x-1">arrow_forward</span>
+</a>
+</div>
+<!-- Service 3 -->
+<div class="service-card group">
+<div class="w-10 h-10 rounded-xl bg-primary/8 flex items-center justify-center mb-5 text-primary">
+<span class="material-symbols-outlined text-xl">eco</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Nutrizioa Organikoa</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-5 text-sm leading-relaxed">Elikagai osoko dieten eta oinarri organikoen inguruko gidaritza, osasun sendoa eraikitzeko.</p>
+<a class="inline-flex items-center text-secondary text-sm font-semibold group-hover:text-primary transition-colors" href="#">
+    Gehiago jakin <span class="material-symbols-outlined text-sm ml-1 transition-transform group-hover:translate-x-1">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Information Grid (Location/Contact) -->
+<section class="py-xl bg-surface-container px-margin-mobile md:px-margin-desktop section-separator" id="location">
+<div class="max-w-7xl mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-lg bg-surface-bright rounded-[2rem] overflow-hidden soft-shadow border border-outline-variant/20">
+<div class="p-8 md:p-12 flex flex-col justify-center space-y-8">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary mb-2">Bisita gaitzazu</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Sartu gure ongizate santutegian.</p>
+</div>
+<div class="space-y-6">
+<div class="flex items-start space-x-4">
+<span class="material-symbols-outlined text-primary mt-1">location_on</span>
+<div>
+<h4 class="font-label-md text-label-md text-primary">Kokapena</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Bidezar Kalea, 7<br>20700 Zumarraga, Gipuzkoa</p>
+</div>
+</div>
+<div class="flex items-start space-x-4">
+<span class="material-symbols-outlined text-primary mt-1">schedule</span>
+<div>
+<h4 class="font-label-md text-label-md text-primary">Ordutegia</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Astelehena - Ostirala: 9:30 - 13:30<br>eta 16:30 - 20:00<br>Larunbata: 10:00 - 13:30</p>
+</div>
+</div>
+<div class="flex items-start space-x-4" id="contact-phone">
+<span class="material-symbols-outlined text-primary mt-1">call</span>
+<div>
+<h4 class="font-label-md text-label-md text-primary">Kontaktua</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">943 73 17 98</p>
+</div>
+</div>
+</div>
+</div>
+<div class="h-[350px] lg:h-full min-h-[350px] w-full relative overflow-hidden bg-surface-dim">
+<iframe 
+  src="https://www.openstreetmap.org/export/embed.html?bbox=-2.3200%2C43.0830%2C-2.3120%2C43.0880&amp;layer=mapnik&amp;marker=43.0857%2C-2.3163" 
+  width="100%" 
+  height="100%" 
+  style="border: 0; filter: grayscale(10%) contrast(90%);" 
+  allowfullscreen="" 
+  loading="lazy">
+</iframe>
+</div>
+</div>
+</div>
+</section>
+<!-- Customer Stories -->
+<section class="py-xl bg-primary-container px-margin-mobile md:px-margin-desktop section-separator">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-16">
+<p class="footer-col-title mb-3" style="color:rgba(165,208,185,0.6)">Bezero ekarpenak</p>
+<h2 class="font-headline-md text-headline-md text-white">Komunitatearen Ahotsak</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="review-card">
+<div class="flex text-[#a5d0b9] mb-4">
+<span class="text-sm">★★★★★</span>
+</div>
+<p class="text-white/75 text-sm leading-relaxed italic mb-6">"Aholkularitza botaniko bikaina. Nire digestio arazoetarako erremedio natural aproposa aurkitzen lagundu didate. Benetan gomendagarria!"</p>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-xs font-semibold text-white">AI</div>
+<div><p class="text-white text-sm font-semibold">Ane Iturria</p><p class="text-white/40 text-xs">Bezero leiala</p></div>
+</div>
+</div>
+<div class="review-card">
+<div class="flex text-[#a5d0b9] mb-4">
+<span class="text-sm">★★★★★</span>
+</div>
+<p class="text-white/75 text-sm leading-relaxed italic mb-6">"Produktuen kalitatea harrigarria da. Olio esentzialak eta infusioak zoragarriak dira. Arreta oso hurbila eta profesionala da."</p>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-xs font-semibold text-white">MA</div>
+<div><p class="text-white text-sm font-semibold">Mikel Arana</p><p class="text-white/40 text-xs">Natura zalea</p></div>
+</div>
+</div>
+<div class="review-card">
+<div class="flex text-[#a5d0b9] mb-4">
+<span class="text-sm">★★★★★</span>
+</div>
+<p class="text-white/75 text-sm leading-relaxed italic mb-6">"Errenteriako txokorik bereziena. Beti aurkitzen dut behar dudan osagarri naturala eta aholku on bat. Eskerrik asko!"</p>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-xs font-semibold text-white">MZ</div>
+<div><p class="text-white text-sm font-semibold">Maite Zubiri</p><p class="text-white/40 text-xs">Bezeroa</p></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact -->
+<section id="contact" class="py-xl bg-surface-bright px-margin-mobile md:px-margin-desktop">
+<div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-lg items-center">
+<div class="space-y-6">
+<h2 class="font-headline-md text-headline-md text-primary">Jarri gurekin harremanetan</h2>
+<p class="font-body-lg text-on-surface-variant">Zure ongizate bidaian laguntzeko prest gaude. Galderarik baduzu edo kontsulta bat eskatu nahi baduzu, idatzi iezaguzu.</p>
+<div class="flex flex-col sm:flex-row gap-4">
+<a class="inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-8 py-4 rounded-lg font-label-md hover:bg-primary-container transition-all shadow-sm" href="#"><span class="material-symbols-outlined">chat</span> WhatsApp bidez idatzi</a>
+<div class="flex flex-col justify-center">
+<p class="text-sm font-label-md text-primary">Deitu iezaguzu</p>
+<p class="text-lg font-body-lg text-secondary">943 73 17 98</p>
+</div>
+</div>
+</div>
+<div class="bg-surface-container p-8 rounded-2xl border border-outline-variant/20">
+<form class="space-y-4">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div><label class="block text-xs font-label-md text-primary uppercase mb-1">Izena</label><input class="w-full bg-surface border-outline-variant/30 rounded-lg p-3 focus:ring-primary focus:border-primary" placeholder="Zure izena" type="text"></div>
+<div><label class="block text-xs font-label-md text-primary uppercase mb-1">Emaila</label><input class="w-full bg-surface border-outline-variant/30 rounded-lg p-3 focus:ring-primary focus:border-primary" placeholder="zure@emaila.com" type="email"></div>
+</div>
+<div><label class="block text-xs font-label-md text-primary uppercase mb-1">Mezua</label><textarea class="w-full bg-surface border-outline-variant/30 rounded-lg p-3 h-32 focus:ring-primary focus:border-primary" placeholder="Nola lagun zaitzakegu?"></textarea></div>
+<button class="group w-full bg-secondary text-white py-4 rounded-xl font-label-md hover:bg-secondary/95 hover:-translate-y-0.5 transition-all shadow-md shadow-secondary/10 flex items-center justify-center gap-2" type="submit">Bidali mezua <span class="material-symbols-outlined text-sm transition-transform group-hover:translate-x-1">send</span></button>
+</form>
+</div>
+</div>
+</section>
+</main>
+<footer class="footer-bg text-white py-xl px-margin-mobile md:px-margin-desktop">
+<div class="max-w-7xl mx-auto">
+
+  <!-- Top row -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+
+    <!-- Brand -->
+    <div class="space-y-5">
+      <img alt="Lanbroa" class="h-10 w-auto opacity-90" src="LogoPNG.png">
+      <p class="text-white/45 text-sm leading-relaxed max-w-xs">Naturaren jakinduria eta zientzia modernoa uztartuz, zure ongizatea zaintzen dugu Zumarragako bihotzean.</p>
+      <div class="flex gap-3 pt-1">
+        <a href="#" class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-white/40 hover:text-white hover:border-white/30 transition-all">
+          <span class="material-symbols-outlined text-sm">public</span>
+        </a>
+        <a href="#" class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-white/40 hover:text-white hover:border-white/30 transition-all">
+          <span class="material-symbols-outlined text-sm">share</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Quick links -->
+    <div>
+      <p class="footer-col-title">Lotura azkarrak</p>
+      <a class="footer-link" href="#essence">Gure Esentzia</a>
+      <a class="footer-link" href="#services">Zerbitzuak</a>
+      <a class="footer-link" href="#location">Kokapena</a>
+      <a class="footer-link" href="#contact">Kontaktua</a>
+    </div>
+
+    <!-- Info -->
+    <div>
+      <p class="footer-col-title">Informazioa</p>
+      <p class="footer-link">Bidezar Kalea, 7</p>
+      <p class="footer-link">20700 Zumarraga, Gipuzkoa</p>
+      <p class="footer-link">943 73 17 98</p>
+      <p class="footer-link">kaixo@lanbroa.eus</p>
+    </div>
+
+    <!-- Hours -->
+    <div>
+      <p class="footer-col-title">Ordutegia</p>
+      <p class="footer-link">Astelehena – Ostirala</p>
+      <p class="text-white/80 text-sm mb-3">9:30–13:30 &nbsp;·&nbsp; 16:30–20:00</p>
+      <p class="footer-link">Larunbata</p>
+      <p class="text-white/80 text-sm">10:00–13:30</p>
+    </div>
+
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="footer-divider pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-white/30">
+    <p>© 2024 Lanbroa Belardenda. Eskubide guztiak erreserbatuta.</p>
+    <div class="flex gap-6">
+      <a class="hover:text-white/70 transition-colors" href="#">Lege oharra</a>
+      <a class="hover:text-white/70 transition-colors" href="#">Pribatutasun politika</a>
+    </div>
+  </div>
+
+</div>
+</footer>
+
+
+
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.dynamic-island a[href^="#"]');
+    
+    const observerOptions = {
+        root: null,
+        rootMargin: '-30% 0px -60% 0px',
+        threshold: 0
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const activeId = entry.target.getAttribute('id');
+                navLinks.forEach(link => {
+                    if (link.getAttribute('href') === `#${activeId}`) {
+                        link.classList.add('text-secondary', 'font-semibold');
+                        link.classList.remove('text-primary');
+                    } else {
+                        link.classList.remove('text-secondary', 'font-semibold');
+                        link.classList.add('text-primary');
+                    }
+                });
+            }
+        });
+    }, observerOptions);
+    
+    sections.forEach(section => observer.observe(section));
+});
+</script>
+
+</body></html>
